@@ -81,6 +81,9 @@
             /*global-quick-tap;*/
             bindings = <&kp>, <&kp>;
         };
+        sk {
+            release-after-ms = <1000>;  // 1 Sekunde Zeit für nächste Taste
+        };
     };
 
     combos {
@@ -102,7 +105,7 @@
         //     bindings = <&mo RAISE>;
         //     layers = <0 TAIPO>;
         // };
-        #include "taipo.dtsi" // taipo combos only available in layer 5
+        // #include "taipo.dtsi" // taipo combos only available in layer 5
     };
 
     conditional_layers {
@@ -166,7 +169,6 @@
             >;
         };
 
-
         adjust {
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮        ╭──────────┬────────────┬────────────┬────────────┬──────────╮
@@ -184,40 +186,27 @@
             >;
         };
 
-        /*nav {*/
-        /*    bindings = <*/
-        /*//╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭─────────────┬──────────┬──────────┬──────────┬─────────────╮*/
-        /*   &kp ESC    &mkp RCLK      U_MS_U     U_BTN1     U_WH_U     &kp TABD      &kp PG_UP  &kp UP     &kp PG_DN  &kp TABU*/
-        /*//├──────────┼──────────┼──────────┼──────────┼──────────┤   ├─────────────┼──────────┼──────────┼──────────┼─────────────┤*/
-        /*   &kp TAB        U_MS_L     U_MS_D     U_MS_R     U_WH_U     &kp HOME      &kp LEFT   &kp DOWN   &kp RIGHT  &kp END*/
-        /*//├──────────┼──────────┼──────────┼──────────┼──────────┤   ├─────────────┼──────────┼──────────┼──────────┼─────────────┤*/
-        /*  &kp LS(TAB)     U_BTN2     U_BTN3     U_BTN1 &trans         &trans        &trans     &trans     &trans     &trans*/
-        /*//╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├─────────────┼──────────┼──────────┴──────────┴─────────────╯*/
-        /*                                     &trans     &trans         &trans       &trans*/
-        /*//                                 ╰──────────┴──────────╯   ╰─────────────┴──────────╯*/
-        /*    >;*/
-        /*};*/
         nav {
             bindings = <
-        //╭──────────┬──────────    ┬─────────      ┬──────────┬        ──────────╮   ╭─────────────┬──────────┬──────────┬──────────┬─────────────╮
-           &kp ESC    &mkp RCLK      &mmv MOVE_UP    &mkp LCLK       &msc SCRL_UP      &kp TABD      &kp PG_UP  &kp UP     &kp PG_DN  &kp TABU
-        //├──────────┼──────────    ┼──────────     ┼──────────     ┼──────────┤      ├─────────────┼──────────┼──────────┼──────────┼─────────────┤
-           &kp TAB    &mmv MOVE_LEFT &mmv MOVE_DOWN  &mmv MOVE_RIGHT &msc SCRL_DOWN    &kp HOME      &kp LEFT   &kp DOWN   &kp RIGHT  &kp END
-        //├──────────┼─────────    ─┼─────────     ─┼  ───────     ─┼──────────┤      ├─────────────┼──────────┼──────────┼──────────┼─────────────┤
-          &kp LS(TAB) &mkp RCLK      &trans          &mkp LCLK       &trans            &trans        &trans     &trans     &trans     &trans
-        //╰──────────┴─────────    ─┴─────────     ─┼  ─────────   ─┼──────────┤      ├─────────────┼──────────┼──────────┴──────────┴─────────────╯
-                                                     &trans          &trans            &trans       &trans
-        //                                          ╰─────────     ─┴──────────╯      ╰─────────────┴──────────╯
+            //╭──────────┬──────────────┬───────────────┬───────────────┬──────────────╮   ╭─────────────┬──────────┬──────────┬──────────┬─────────────╮
+               &kp ESC    &mkp RCLK      &mmv MOVE_UP    &mkp LCLK       &msc SCRL_UP      &kp TABD      &kp PG_UP  &kp UP     &kp PG_DN  &kp TABU
+            //├──────────┼──────────────┼───────────────┼───────────────┼──────────────┤   ├─────────────┼──────────┼──────────┼──────────┼─────────────┤
+               &kp TAB    &mmv MOVE_LEFT &mmv MOVE_DOWN  &mmv MOVE_RIGHT &msc SCRL_DOWN    &kp HOME      &kp LEFT   &kp DOWN   &kp RIGHT  &kp END
+            //├──────────┼──────────────┼───────────────┼───────────────┼──────────────┤   ├─────────────┼──────────┼──────────┼──────────┼─────────────┤
+              &kp LS(TAB) &mkp RCLK      &trans          &mkp LCLK       &trans            &sk LSHFT     &sk LCTRL  &sk LALT   &sk LGUI   &trans
+            //╰──────────┴──────────────┴───────────────┼───────────────┼──────────────┤   ├─────────────┼──────────┼──────────┴──────────┴─────────────╯
+                                                          &trans          &trans            &trans        &trans
+            //                                           ╰───────────────┴──────────────╯   ╰─────────────┴──────────╯
             >;
         };
-        taipo_layer {
-          bindings = <
-            &none           &none            &none             &none            &none                 &none            &none            &none            &none            &none
-            &none           &none            &none             &none            &none                 &none            &none            &none            &none            &none
-            &none           &none            &none             &none            &none                 &none            &none            &none            &none            &none
-                                                               &none            &none                 &none            &none
-          >;
-        };
+        // taipo_layer {
+        //   bindings = <
+        //     &none           &none            &none             &none            &none                 &none            &none            &none            &none            &none
+        //     &none           &none            &none             &none            &none                 &none            &none            &none            &none            &none
+        //     &none           &none            &none             &none            &none                 &none            &none            &none            &none            &none
+        //                                                        &none            &none                 &none            &none
+        //   >;
+        // };
     };
 };
 
