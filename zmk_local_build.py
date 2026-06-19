@@ -8,11 +8,13 @@ After building, the firmware will be copied to an output folder with branch name
 If specified, it will also copy the firmare to your usb device.
 You can also run it as a git hook.
 """
-import os
-import yaml
+
 import logging
-from time import sleep
+import os
 from datetime import datetime
+from time import sleep
+
+import yaml
 
 logger = logging.getLogger(__name__)
 
@@ -103,10 +105,14 @@ def get_build_cmd(
     else:
         shield_flag = ""
         shield_nm = ""
+
+    # Sanitize board name for use in filename
+    board_nm = board.replace("/", "_").replace("@", "_")
+
     now = datetime.now().strftime("%Y%m%d%H%M")
-    output = f"{outdir}/{shield_nm}{board}{git_branch}-{now}.uf2"
+    output = f"{outdir}/{shield_nm}{board_nm}{git_branch}-{now}.uf2"
     cmd = f'west build -c -p -b {board} --{shield_flag} -DZMK_CONFIG="{config_dir}/config"'
-    cmd += f" && cp build/zephyr/zmk.uf2 " + output
+    cmd += " && cp build/zephyr/zmk.uf2 " + output
 
     msg(
         f"Starting build script: shield={shield} board={board} \tOutput target: {output}"
